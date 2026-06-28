@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: bigquery_source
+    schema: BQ_DBT_Cloud_staging  # <-- Updated to match your BigQuery dataset name exactly
+    tables:
+      - name: orders
+
+models:
+  - name: transform_orders
+    description: "Orders transformed table"
+    columns:
+      - name: order_id
+        description: "The primary key for this table"
+        tests:
+          - unique
+          - not_null
+    config: 
+      materialized: table
+      alias: orders_rpt

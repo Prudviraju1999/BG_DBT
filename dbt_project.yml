@@ -1,0 +1,25 @@
+# 1. Update this to match your root project name!
+name: 'BG_DBT' 
+version: '1.0.0'
+config-version: 2
+
+profile: 'default'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Configuring models
+models:
+  # 2. This MUST exactly match the "name:" string at the top of this file
+  BG_DBT: 
+    Orders:
+      +materialized: table
